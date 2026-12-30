@@ -1,482 +1,1098 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Musab Al Hasan Khan Nipu | Jr. Flutter Developer</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Musab Al Hasan Khan Nipu — Junior Flutter Developer in Dhaka, Bangladesh building reliable, security-first cross-platform Android & iOS applications." />
+  <title>Musab Al Hasan Khan Nipu — Junior Flutter Developer</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    /* ==========================================================================
+       Editorial Obsidian & Warm Paper — Custom Design Tokens (WCAG AA Verified)
+       ========================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg: #0E0E10;
+      --surface: #161619;
+      --surface-elevated: #1D1D21;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text-primary: #F4F3EF;
+      --text-secondary: #A7A59F;
+      --text-muted: #8F8D86;
+      --accent: #D97757;
+      --accent-hover: #E88B6C;
+      --accent-soft: rgba(217, 119, 87, 0.12);
+      --accent-contrast: #0E0E10;
+      --status-green: #34D399;
+      --nav-bg: rgba(14, 14, 16, 0.86);
     }
+
+    [data-theme="light"] {
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --surface-elevated: #EFECE6;
+      --border: rgba(20, 20, 22, 0.10);
+      --border-strong: rgba(20, 20, 22, 0.22);
+      --text-primary: #141416;
+      --text-secondary: #4A4945;
+      --text-muted: #63615B;
+      --accent: #B85032;
+      --accent-hover: #9E3F24;
+      --accent-soft: rgba(184, 80, 50, 0.09);
+      --accent-contrast: #FFFFFF;
+      --status-green: #15803D;
+      --nav-bg: rgba(247, 246, 242, 0.88);
+    }
+
+    /* Base Typography & Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
     html {
       scroll-behavior: smooth;
-    }
-    body {
-      background-color: #0b0f19;
-      color: #e2e8f0;
-      line-height: 1.6;
-      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Ambient Background Glow */
-    .bg-glow {
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Accessible Skip Link & Focus Rings */
+    .skip-link {
       position: absolute;
       top: -100px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(168, 85, 247, 0.08) 50%, transparent 70%);
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    /* Header */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.2rem 10%;
-      background: rgba(11, 15, 25, 0.8);
-      position: fixed;
-      width: 100%;
-      top: 0;
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      z-index: 100;
-    }
-    .logo {
-      font-size: 1.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    nav a {
-      color: #cbd5e1;
-      text-decoration: none;
-      margin-left: 2rem;
-      font-weight: 500;
-      transition: color 0.3s;
-    }
-    nav a:hover {
-      color: #38bdf8;
-    }
-
-    /* Sections Layout */
-    section {
-      padding: 7rem 10% 4rem;
-    }
-
-    /* Hero Section */
-    .hero {
-      min-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: #38bdf8;
-      padding: 0.4rem 1rem;
-      border-radius: 20px;
-      font-size: 0.9rem;
+      left: 16px;
+      z-index: 1000;
+      padding: 12px 18px;
+      background: var(--accent);
+      color: var(--accent-contrast);
       font-weight: 600;
-      width: fit-content;
-      margin-bottom: 1.5rem;
-    }
-    .hero h1 {
-      font-size: 3.8rem;
-      font-weight: 800;
-      margin-bottom: 0.5rem;
-      letter-spacing: -1px;
-    }
-    .hero h1 span {
-      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero h2 {
-      font-size: 1.8rem;
-      color: #cbd5e1;
-      margin-bottom: 1.5rem;
-      font-weight: 600;
-    }
-    .hero p {
-      font-size: 1.15rem;
-      color: #94a3b8;
-      max-width: 650px;
-      margin-bottom: 2.5rem;
-    }
-
-    /* Buttons & Links */
-    .hero-btn-group {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-block;
-      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-      color: #0b0f19;
-      padding: 0.8rem 1.8rem;
-      border-radius: 8px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
-    }
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5);
-      color: #ffffff;
-    }
-    .btn-secondary {
-      background: transparent;
-      color: #f8fafc;
-      border: 1px solid #334155;
-      box-shadow: none;
-    }
-    .btn-secondary:hover {
-      border-color: #a855f7;
-      background: rgba(168, 85, 247, 0.1);
-      box-shadow: none;
-    }
-
-    /* Section Title */
-    .section-title {
-      font-size: 2.2rem;
-      margin-bottom: 2.5rem;
-      color: #f8fafc;
-      position: relative;
-      display: inline-block;
-    }
-    .section-title::after {
-      content: '';
-      position: absolute;
-      bottom: -8px;
-      left: 0;
-      width: 50%;
-      height: 4px;
-      background: linear-gradient(90deg, #38bdf8, transparent);
-      border-radius: 2px;
-    }
-
-    /* Skills Grid */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-    }
-    .skill-card {
-      background: rgba(19, 28, 46, 0.6);
-      padding: 1.8rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
-    }
-    .skill-card:hover {
-      border-color: rgba(56, 189, 248, 0.4);
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-    }
-    .skill-card h4 {
-      color: #38bdf8;
-      margin-bottom: 0.8rem;
-      font-size: 1.2rem;
-    }
-    .skill-card p {
-      color: #cbd5e1;
-      font-size: 0.95rem;
-    }
-
-    /* Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2rem;
-    }
-    .project-card {
-      background: rgba(19, 28, 46, 0.6);
-      padding: 2rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(10px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: linear-gradient(90deg, #38bdf8, #a855f7);
-    }
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(168, 85, 247, 0.4);
-      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
-    }
-    .project-card h3 {
-      font-size: 1.5rem;
-      color: #f1f5f9;
-      margin-bottom: 0.8rem;
-    }
-    .project-card p {
-      color: #94a3b8;
-      font-size: 0.98rem;
-      margin-bottom: 1.5rem;
-    }
-    .tech-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.8rem;
-    }
-    .tag {
-      background: #1e293b;
-      color: #38bdf8;
-      font-size: 0.85rem;
-      padding: 0.3rem 0.7rem;
       border-radius: 6px;
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      text-decoration: none;
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus {
+      top: 16px;
     }
 
-    /* Contact Section */
-    .contact-card {
-      background: rgba(19, 28, 46, 0.6);
-      padding: 3rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      text-align: center;
-      max-width: 750px;
-      margin: 0 auto;
-      backdrop-filter: blur(10px);
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
     }
-    .contact-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 1.2rem;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
+
+    /* Surface & Border Utilities */
+    .ed-nav {
+      background-color: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
-    .quick-contacts {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 1.8rem;
+
+    .ed-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
     }
-    .contact-badge {
-      color: #94a3b8;
-      text-decoration: none;
-      font-size: 0.9rem;
-      padding: 0.5rem 1rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      transition: all 0.3s ease;
-    }
-    .contact-badge:hover {
-      color: #38bdf8;
-      border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.1);
+
+    .ed-card-hover:hover {
+      border-color: var(--border-strong);
       transform: translateY(-2px);
     }
-    .resume-badge {
-      border-color: rgba(168, 85, 247, 0.4);
-      color: #a855f7;
-    }
-    .resume-badge:hover {
-      color: #ffffff;
-      border-color: #a855f7;
-      background: rgba(168, 85, 247, 0.2);
+
+    .ed-divider {
+      border-color: var(--border);
     }
 
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 2.5rem;
-      background: #070a12;
-      color: #64748b;
-      border-top: 1px solid #1e293b;
-      font-size: 0.9rem;
+    /* Buttons (Minimum 44px touch targets) */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
     }
 
-    /* Responsive */
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 2.5rem; }
-      .hero h2 { font-size: 1.4rem; }
-      header { padding: 1rem 5%; }
-      section { padding: 5rem 5% 3rem; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      background-color: transparent;
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-elevated);
+      border-color: var(--accent);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: transparent;
+      color: var(--text-secondary);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .icon-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background-color: var(--surface-elevated);
+    }
+
+    /* Filter Pills */
+    .filter-pill {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Tech Tags */
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    /* Subtle Status Pulse */
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: var(--status-green);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Scroll Reveal Animation (respects prefers-reduced-motion) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Project Filtering Transition */
+    .project-item.is-hidden {
+      display: none;
     }
   </style>
 </head>
 <body>
+  <!-- Skip to Main Content for Keyboard Users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <div class="bg-glow"></div>
+  <!-- ======================================================================
+       Sticky Minimal Navigation Bar
+       ====================================================================== -->
+  <header class="ed-nav sticky top-0 z-50 w-full">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand Monogram / Name -->
+      <a href="#top" class="inline-flex min-h-[44px] items-center gap-2 text-base font-semibold tracking-tight text-[var(--text-primary)] no-underline">
+        <span>Musab Nipu</span>
+        <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+      </a>
 
-  <header>
-    <div class="logo">Khan Nipu(Ashik)</div>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-1 md:flex">
+        <a href="#experience" class="inline-flex min-h-[44px] items-center px-3.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">Experience</a>
+        <a href="#projects" class="inline-flex min-h-[44px] items-center px-3.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">Work</a>
+        <a href="#skills" class="inline-flex min-h-[44px] items-center px-3.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">Stack</a>
+        <a href="#contact" class="inline-flex min-h-[44px] items-center px-3.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Live Dhaka Clock, Theme Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 sm:inline-flex" title="Local time in Dhaka, Bangladesh">
+          <span class="font-mono-code text-xs text-[var(--text-muted)]" id="dhaka-clock">DAC · --:-- UTC+6</span>
+        </div>
+
+        <!-- Theme Toggle Button -->
+        <button
+          id="theme-toggle"
+          type="button"
+          class="icon-btn"
+          aria-label="Switch color theme"
+          title="Toggle Dark / Light Theme"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="hidden h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="icon-btn md:hidden"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg id="icon-menu" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg id="icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden border-t border-[var(--border)] bg-[var(--bg)] px-4 pb-5 pt-3 md:hidden">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
+        <a href="#experience" class="mobile-nav-link inline-flex min-h-[44px] items-center rounded-md px-3 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--surface)]">01 · Experience</a>
+        <a href="#projects" class="mobile-nav-link inline-flex min-h-[44px] items-center rounded-md px-3 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--surface)]">02 · Selected Work</a>
+        <a href="#skills" class="mobile-nav-link inline-flex min-h-[44px] items-center rounded-md px-3 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--surface)]">03 · Technical Stack</a>
+        <a href="#contact" class="mobile-nav-link inline-flex min-h-[44px] items-center rounded-md px-3 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--surface)]">04 · Contact</a>
+      </nav>
+      <div class="mt-3 border-t border-[var(--border)] pt-3">
+        <span class="font-mono-code text-xs text-[var(--text-muted)]" id="dhaka-clock-mobile">DAC · --:-- UTC+6</span>
+      </div>
+    </div>
   </header>
 
-  <section class="hero" id="about">
-    <div class="badge">🚀 Seeking Internship / Junior Role</div>
-    <h1>Hi, I'm <span>Musab Al Hasan Khan Nipu </span></h1>
-    <h2>Jr. Flutter & Cross-Platform Developer</h2>
-    <p>Specializing in Provider & Riverpod state management, REST API integration, and high-performance cross-platform mobile apps. Focused on zero-lag user experiences, clean code, and fast AI-assisted development.</p>
-    <div class="hero-btn-group">
-      <a href="#projects" class="btn">View Projects</a>
-      <a href="https://github.com/khannipu-bd" target="_blank" class="btn btn-secondary">GitHub Profile 🔗</a>
-    </div>
-  </section>
+  <!-- ======================================================================
+       Main Content
+       ====================================================================== -->
+  <main id="main-content" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 
-  <section id="skills">
-    <h2 class="section-title">Technical Expertise</h2>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <h4>Core Tech</h4>
-        <p>Flutter, Dart, Java (Basic), OOP, Clean Code</p>
-      </div>
-      <div class="skill-card">
-        <h4>State Management</h4>
-        <p>Provider (Intermediate), Riverpod (Exploring)</p>
-      </div>
-      <div class="skill-card">
-        <h4>Backend & Data</h4>
-        <p>Firebase (Auth, Firestore), REST APIs, Hive, SQLite</p>
-      </div>
-      <div class="skill-card">
-        <h4>DevOps & Tools</h4>
-        <p>Git, GitHub, VS Code, Postman, AI Tools (Copilot, ChatGPT)</p>
-      </div>
-    </div>
-  </section>
+    <!-- ====================================================================
+         Hero Section — Asymmetric 12-Column Editorial Grid
+         ==================================================================== -->
+    <section id="top" class="py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
 
-  <section id="projects">
-    <h2 class="section-title">Featured Projects</h2>
-    <div class="projects-grid">
-      
-      <!-- Project 1 -->
-      <div class="project-card">
-        <div>
-          <h3>Gym Management System (Commercial MVP)</h3>
-          <p>An active commercial Flutter application currently in production for a local fitness center, featuring member tracking, subscription management, and offline support.</p>
-          <div class="tech-stack">
-            <span class="tag">Flutter</span>
-            <span class="tag">Provider</span>
-            <span class="tag">Firebase</span>
-            <span class="tag">REST API</span>
+        <!-- Left Column (7 cols): Identity, Editorial Statement & CTAs -->
+        <div class="lg:col-span-7">
+          <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="font-mono-code text-xs text-[var(--text-secondary)]">Available for Full-Time &amp; Remote Roles · Dhaka, Bangladesh (UTC+6)</span>
+          </div>
+
+          <h1 class="text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+            Musab Al Hasan Khan Nipu
+          </h1>
+
+          <p class="mt-5 text-xl leading-snug text-[var(--text-primary)] sm:text-2xl lg:text-[1.65rem] lg:leading-[1.35]">
+            Junior Flutter Developer building reliable,
+            <span class="font-serif-editorial text-[1.18em] text-[var(--accent)]">security-first</span>
+            cross-platform apps for Android &amp; iOS.
+          </p>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+            Experienced in shipping production mobile software with Feature-First Clean Architecture, Riverpod 3.x, GoRouter, and REST APIs. Combining automated testing and AI-assisted workflows to deliver maintainable features fast in remote engineering teams.
+          </p>
+
+          <!-- Primary CTA Row -->
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#projects" class="btn-primary">
+              <span>View Selected Work</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+
+            <a href="https://drive.google.com/file/d/1ihOZyKQGaqAlNeytSAP4XE4Jg5ZJCucL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <polyline points="9 15 12 18 15 15"></polyline>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+
+            <!-- Subtle Direct Icon Links -->
+            <div class="flex items-center gap-2 pt-1 sm:pt-0 sm:pl-1">
+              <a href="https://github.com/khannipu-bd" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub Profile" title="GitHub">
+                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/in/khannipu" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn Profile" title="LinkedIn">
+                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+              <a href="mailto:khannipu.bd@gmail.com" class="icon-btn" aria-label="Send Email" title="Email">
+                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </a>
+              <a href="https://wa.me/8801305375955" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="WhatsApp" title="WhatsApp">
+                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
-        <a href="https://github.com/khannipu-bd/my_gym" target="_blank" class="btn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem; text-align: center;">View Repository ↗</a>
+
+        <!-- Right Column (5 cols): Engineering Dossier / At a Glance -->
+        <aside class="lg:col-span-5" aria-label="Engineering Dossier">
+          <div class="ed-card p-6">
+            <div class="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
+              <span class="font-mono-code text-xs uppercase tracking-wider text-[var(--accent)]">Engineering Dossier</span>
+              <span class="font-mono-code text-xs text-[var(--text-muted)]">At a Glance</span>
+            </div>
+
+            <dl class="divide-y divide-[var(--border)] text-sm">
+              <div class="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <dt class="font-mono-code text-xs text-[var(--text-muted)]">Role</dt>
+                <dd class="font-medium text-[var(--text-primary)] sm:text-right">Junior Flutter Developer</dd>
+              </div>
+              <div class="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <dt class="font-mono-code text-xs text-[var(--text-muted)]">Platforms</dt>
+                <dd class="font-medium text-[var(--text-primary)] sm:text-right">Android &amp; iOS (Flutter / Dart)</dd>
+              </div>
+              <div class="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <dt class="font-mono-code text-xs text-[var(--text-muted)]">Recent Tenure</dt>
+                <dd class="font-medium text-[var(--text-primary)] sm:text-right">European IT Solutions (Jul – Dec 2026)</dd>
+              </div>
+              <div class="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <dt class="font-mono-code text-xs text-[var(--text-muted)]">Quality Bar</dt>
+                <dd class="font-medium text-[var(--text-primary)] sm:text-right">94 Passing Tests · 0 Analyze Issues</dd>
+              </div>
+              <div class="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <dt class="font-mono-code text-xs text-[var(--text-muted)]">Work Mode</dt>
+                <dd class="font-medium text-[var(--text-primary)] sm:text-right">On-site, Hybrid &amp; Async Remote</dd>
+              </div>
+              <div class="flex flex-col gap-1 pt-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <dt class="font-mono-code text-xs text-[var(--text-muted)]">Languages</dt>
+                <dd class="font-medium text-[var(--text-primary)] sm:text-right">Bangla (Native), English, Hindi (Spoken)</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 01 — Production Experience & Education
+         ==================================================================== -->
+    <section id="experience" class="reveal border-t border-[var(--border)] py-16 sm:py-20">
+      <div class="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono-code text-xs uppercase tracking-widest text-[var(--accent)]">01 / Experience</span>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            Production Experience &amp; Education
+          </h2>
+        </div>
+        <p class="font-mono-code text-xs text-[var(--text-muted)]">Real-world shipping record</p>
       </div>
 
-      <!-- Project 2 -->
-      <div class="project-card">
-        <div>
-          <h3>SkyFlow (Weather App)</h3>
-          <p>Real-time weather forecast application featuring dynamic weather visualizers, geolocation tracking, 5-day forecasts, and offline search caching.</p>
-          <div class="tech-stack">
-            <span class="tag">Flutter</span>
-            <span class="tag">Provider</span>
-            <span class="tag">OpenWeather API</span>
-            <span class="tag">SharedPreferences</span>
+      <!-- Primary Experience Card -->
+      <article class="ed-card p-6 sm:p-8">
+        <div class="flex flex-col justify-between gap-3 border-b border-[var(--border)] pb-6 md:flex-row md:items-baseline">
+          <div>
+            <h3 class="text-xl font-semibold text-[var(--text-primary)]">Flutter Developer Intern</h3>
+            <p class="mt-1 text-base font-medium text-[var(--text-secondary)]">European IT Solutions Bangladesh</p>
+          </div>
+          <span class="font-mono-code text-xs text-[var(--text-muted)]">Jul 2026 – Dec 2026 · On-site &amp; Hybrid (6 Months)</span>
+        </div>
+
+        <p class="mt-6 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+          Contributed directly to the engineering and delivery of the company's complete cross-platform <strong class="font-semibold text-[var(--text-primary)]">LMS, Course-Selling &amp; Student ERP</strong> mobile application for Android &amp; iOS.
+        </p>
+
+        <!-- 2x2 Structured Breakdown -->
+        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+            <h4 class="font-mono-code text-xs uppercase tracking-wider text-[var(--accent)]">Architecture &amp; State</h4>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Independently shipped production modules using Feature-First Clean Architecture (domain/data/presentation), Riverpod 3.x (Notifier/AsyncNotifier), and GoRouter (StatefulShellRoute).
+            </p>
+          </div>
+
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+            <h4 class="font-mono-code text-xs uppercase tracking-wider text-[var(--accent)]">Auth &amp; Mobile Security</h4>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Built end-to-end authentication (registration, login, OTP, password recovery) with <span class="font-mono-code text-xs text-[var(--text-primary)]">flutter_secure_storage</span>, session restoration, route guards, server-side pricing validation, and short-lived signed video streaming without local caching.
+            </p>
+          </div>
+
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+            <h4 class="font-mono-code text-xs uppercase tracking-wider text-[var(--accent)]">Networking &amp; AI Integration</h4>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Engineered a shared HTTP <span class="font-mono-code text-xs text-[var(--text-primary)]">ApiClient</span> with auth-header injection, token refresh, centralized error handling, typed <span class="font-mono-code text-xs text-[var(--text-primary)]">json_serializable</span> DTOs, <span class="font-mono-code text-xs text-[var(--text-primary)]">fpdart</span> Either failures, Hive caching, and REST-based Zara AI support chat.
+            </p>
+          </div>
+
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+            <h4 class="font-mono-code text-xs uppercase tracking-wider text-[var(--accent)]">Quality &amp; Remote Execution</h4>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Maintained overflow-free responsive UI, 94 passing unit/widget tests, and 0 <span class="font-mono-code text-xs text-[var(--text-primary)]">flutter analyze</span> issues; collaborated via Git PRs and code reviews across ~3 months of hybrid work with web and backend teams.
+            </p>
           </div>
         </div>
-        <a href="https://github.com/khannipu-bd/sky_flow_weathers" target="_blank" class="btn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem; text-align: center;">View Repository ↗</a>
+      </article>
+
+      <!-- Clean Education Strip -->
+      <div class="ed-card mt-5 flex flex-col justify-between gap-2 px-6 py-5 sm:flex-row sm:items-center">
+        <div>
+          <span class="font-mono-code text-xs uppercase tracking-wider text-[var(--text-muted)]">Education</span>
+          <h3 class="mt-1 text-base font-semibold text-[var(--text-primary)]">Diploma in Engineering — Computer Science &amp; Technology (CST)</h3>
+          <p class="text-sm text-[var(--text-secondary)]">Barguna Polytechnic Institute, Barguna, Bangladesh</p>
+        </div>
+        <span class="font-mono-code text-xs text-[var(--text-muted)] sm:text-right">2023 – Present (Final Year)</span>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 02 — Selected Work
+         ==================================================================== -->
+    <section id="projects" class="reveal border-t border-[var(--border)] py-16 sm:py-20">
+      <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <span class="font-mono-code text-xs uppercase tracking-widest text-[var(--accent)]">02 / Selected Work</span>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            Production Systems &amp; Open Repositories
+          </h2>
+        </div>
+
+        <!-- Interactive Category Filter Bar -->
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-filter="production" aria-pressed="false">Production</button>
+          <button type="button" class="filter-pill" data-filter="architecture" aria-pressed="false">Architecture</button>
+          <button type="button" class="filter-pill" data-filter="offline" aria-pressed="false">Offline &amp; Maps</button>
+        </div>
       </div>
 
-      <!-- Project 3 -->
-      <div class="project-card">
-        <div>
-          <h3>TaskEase 🚀</h3>
-          <p>A clean and feature-rich Task Management app featuring full CRUD operations, task categorization, persistent local storage, and push notifications.</p>
-          <div class="tech-stack">
-            <span class="tag">Flutter</span>
-            <span class="tag">SQLite / Hive</span>
-            <span class="tag">Local Notifications</span>
-            <span class="tag">Clean Architecture</span>
+      <!-- Featured Wide Case-Study Card -->
+      <article class="project-item ed-card ed-card-hover mb-6 p-6 sm:p-8" data-category="production architecture">
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+          <span class="font-mono-code text-xs uppercase tracking-wider text-[var(--accent)]">00 · Production App · Proprietary</span>
+          <span class="font-mono-code text-xs text-[var(--text-muted)]">Android &amp; iOS</span>
+        </div>
+
+        <h3 class="mt-3 text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
+          Enterprise LMS, Course-Selling &amp; Student ERP
+        </h3>
+
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+          Complete cross-platform Android &amp; iOS platform built during my tenure at European IT Solutions Bangladesh. Covers secure enrollment, protected signed-URL video streaming, student ERP workflows, and Zara AI support chat.
+        </p>
+
+        <!-- Key Engineering Highlights Strip -->
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="tech-pill">Clean Architecture</span>
+          <span class="tech-pill">Riverpod 3.x</span>
+          <span class="tech-pill">GoRouter</span>
+          <span class="tech-pill">JWT &amp; Secure Storage</span>
+          <span class="tech-pill">94 Passing Tests</span>
+        </div>
+
+        <div class="mt-6 flex items-center gap-2 border-t border-[var(--border)] pt-4 text-xs text-[var(--text-muted)]">
+          <svg class="h-4 w-4 shrink-0 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span class="font-mono-code">Proprietary Production Codebase — Architecture Walkthrough Available on Request</span>
+        </div>
+      </article>
+
+      <!-- 2-Column Editorial Project Grid -->
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+        <!-- Project 01 -->
+        <article class="project-item ed-card ed-card-hover flex flex-col justify-between p-6" data-category="production">
+          <div>
+            <span class="font-mono-code text-xs text-[var(--text-muted)]">01 · Commercial MVP</span>
+            <h3 class="mt-2 text-lg font-semibold text-[var(--text-primary)]">Gym Management System (Commercial MVP)</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Active commercial Flutter app deployed for a local fitness center to manage members, subscription validity tracking, and workout/diet plans, with separate Admin/Coach and Member dashboards, Cloud Firestore real-time sync, and FCM push notifications.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tech-pill">Flutter</span>
+              <span class="tech-pill">Riverpod</span>
+              <span class="tech-pill">Firebase</span>
+              <span class="tech-pill">Cloud Firestore</span>
+              <span class="tech-pill">FCM</span>
+            </div>
+          </div>
+          <div class="mt-6 border-t border-[var(--border)] pt-4">
+            <a href="https://github.com/khannipu-bd/my_gym" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]">
+              <span>View Repository</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="project-item ed-card ed-card-hover flex flex-col justify-between p-6" data-category="architecture offline">
+          <div>
+            <span class="font-mono-code text-xs text-[var(--text-muted)]">02 · Geospatial &amp; Routing</span>
+            <h3 class="mt-2 text-lg font-semibold text-[var(--text-primary)]">Explore Ease (Maps &amp; Navigation)</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Cross-platform map and navigation application using Clean Architecture for real-time GPS tracking, reverse-geocoding via Nominatim, and OSRM route calculations on OpenStreetMap.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tech-pill">Flutter</span>
+              <span class="tech-pill">Clean Architecture</span>
+              <span class="tech-pill">OpenStreetMap</span>
+              <span class="tech-pill">Nominatim</span>
+              <span class="tech-pill">OSRM API</span>
+            </div>
+          </div>
+          <div class="mt-6 border-t border-[var(--border)] pt-4">
+            <a href="https://github.com/khannipu-bd/explore_ease" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]">
+              <span>View Repository</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="project-item ed-card ed-card-hover flex flex-col justify-between p-6" data-category="architecture">
+          <div>
+            <span class="font-mono-code text-xs text-[var(--text-muted)]">03 · Layered API Client</span>
+            <h3 class="mt-2 text-lg font-semibold text-[var(--text-primary)]">SkyFlow (Weather Forecast)</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Real-time weather application powered by Open-Meteo API with geocoding, layered Clean Architecture, Shared Preferences caching for offline fallback, and structured error handling.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tech-pill">Flutter</span>
+              <span class="tech-pill">Open-Meteo API</span>
+              <span class="tech-pill">Clean Architecture</span>
+              <span class="tech-pill">Shared Preferences</span>
+            </div>
+          </div>
+          <div class="mt-6 border-t border-[var(--border)] pt-4">
+            <a href="https://github.com/khannipu-bd/sky_flow_weathers" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]">
+              <span>View Repository</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 04 -->
+        <article class="project-item ed-card ed-card-hover flex flex-col justify-between p-6" data-category="offline">
+          <div>
+            <span class="font-mono-code text-xs text-[var(--text-muted)]">04 · Local Persistence</span>
+            <h3 class="mt-2 text-lg font-semibold text-[var(--text-primary)]">Easy Task (Offline-First Manager)</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Dark-themed offline-first task manager supporting full CRUD workflows, category filtering, persistent local storage, and Riverpod state management.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tech-pill">Flutter</span>
+              <span class="tech-pill">Riverpod</span>
+              <span class="tech-pill">Shared Preferences</span>
+              <span class="tech-pill">Offline-First</span>
+            </div>
+          </div>
+          <div class="mt-6 border-t border-[var(--border)] pt-4">
+            <a href="https://github.com/khannipu-bd/easy-task-app" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]">
+              <span>View Repository</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 03 — Technical Stack & Engineering Craft
+         ==================================================================== -->
+    <section id="skills" class="reveal border-t border-[var(--border)] py-16 sm:py-20">
+      <div class="mb-10">
+        <span class="font-mono-code text-xs uppercase tracking-widest text-[var(--accent)]">03 / Technical Stack</span>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          Technical Stack &amp; Engineering Craft
+        </h2>
+      </div>
+
+      <!-- Editorial Specification Rows -->
+      <div class="ed-card divide-y divide-[var(--border)]">
+        <div class="grid grid-cols-1 gap-4 p-6 md:grid-cols-12 md:items-center">
+          <div class="md:col-span-4">
+            <span class="font-mono-code text-xs uppercase tracking-wider text-[var(--text-muted)]">Mobile &amp; UI</span>
+          </div>
+          <div class="flex flex-wrap gap-2 md:col-span-8">
+            <span class="tech-pill">Flutter</span>
+            <span class="tech-pill">Dart</span>
+            <span class="tech-pill">Material 3</span>
+            <span class="tech-pill">Responsive &amp; Adaptive UI</span>
+            <span class="tech-pill">Custom Theme Systems</span>
+            <span class="tech-pill">Figma-to-Flutter</span>
           </div>
         </div>
-        <a href="https://github.com/khannipu-bd/easy-task-app" target="_blank" class="btn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem; text-align: center;">View Repository ↗</a>
-      </div>
 
-      <!-- Project 4 -->
-      <div class="project-card">
-        <div>
-          <h3>Explore Ease 🗺️</h3>
-          <p>A modern Flutter-based map and navigation app leveraging Clean Architecture for precise real-time GPS tracking, reverse-geocoding, and OSRM route calculations.</p>
-          <div class="tech-stack">
-            <span class="tag">Flutter</span>
-            <span class="tag">OpenStreetMap</span>
-            <span class="tag">Nominatim API</span>
-            <span class="tag">OSRM Routing API</span>
+        <div class="grid grid-cols-1 gap-4 p-6 md:grid-cols-12 md:items-center">
+          <div class="md:col-span-4">
+            <span class="font-mono-code text-xs uppercase tracking-wider text-[var(--text-muted)]">Architecture &amp; State</span>
+          </div>
+          <div class="flex flex-wrap gap-2 md:col-span-8">
+            <span class="tech-pill">Feature-First Clean Architecture</span>
+            <span class="tech-pill">Riverpod 3.x (Notifier / AsyncNotifier)</span>
+            <span class="tech-pill">Provider</span>
+            <span class="tech-pill">GoRouter</span>
+            <span class="tech-pill">fpdart</span>
           </div>
         </div>
-        <a href="https://github.com/khannipu-bd/explore_ease" target="_blank" class="btn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem; text-align: center;">View Repository ↗</a>
-      </div>
 
+        <div class="grid grid-cols-1 gap-4 p-6 md:grid-cols-12 md:items-center">
+          <div class="md:col-span-4">
+            <span class="font-mono-code text-xs uppercase tracking-wider text-[var(--text-muted)]">Security &amp; Storage</span>
+          </div>
+          <div class="flex flex-wrap gap-2 md:col-span-8">
+            <span class="tech-pill">flutter_secure_storage</span>
+            <span class="tech-pill">Auth-Guarded Routing</span>
+            <span class="tech-pill">JWT / Token Refresh</span>
+            <span class="tech-pill">Signed Media URLs</span>
+            <span class="tech-pill">Hive</span>
+            <span class="tech-pill">Shared Preferences</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 p-6 md:grid-cols-12 md:items-center">
+          <div class="md:col-span-4">
+            <span class="font-mono-code text-xs uppercase tracking-wider text-[var(--text-muted)]">Backend &amp; Testing</span>
+          </div>
+          <div class="flex flex-wrap gap-2 md:col-span-8">
+            <span class="tech-pill">REST APIs (Custom ApiClient)</span>
+            <span class="tech-pill">json_serializable</span>
+            <span class="tech-pill">Firebase (Auth, Firestore, FCM)</span>
+            <span class="tech-pill">Unit &amp; Widget Testing (flutter test)</span>
+            <span class="tech-pill">flutter analyze</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 p-6 md:grid-cols-12 md:items-center">
+          <div class="md:col-span-4">
+            <span class="font-mono-code text-xs uppercase tracking-wider text-[var(--text-muted)]">Workflow &amp; Collaboration</span>
+          </div>
+          <div class="flex flex-wrap gap-2 md:col-span-8">
+            <span class="tech-pill">Git &amp; GitHub (PRs &amp; Code Review)</span>
+            <span class="tech-pill">AI-Assisted Development</span>
+            <span class="tech-pill">Async Remote Workflows</span>
+            <span class="tech-pill">Postman</span>
+            <span class="tech-pill">Android Studio</span>
+            <span class="tech-pill">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 04 — Contact & Direct Channels
+         ==================================================================== -->
+    <section id="contact" class="reveal border-t border-[var(--border)] py-16 sm:py-20">
+      <div class="ed-card p-6 sm:p-10">
+        <span class="font-mono-code text-xs uppercase tracking-widest text-[var(--accent)]">04 / Contact</span>
+        <h2 class="mt-3 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          Let's build dependable mobile software.
+        </h2>
+        <p class="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+          Open to full-time Junior Flutter Developer roles and remote engineering teams. Reach out directly via email, WhatsApp, or LinkedIn.
+        </p>
+
+        <!-- Primary Actions: Copy Email & Send Email -->
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <button id="copy-email-btn" type="button" class="btn-primary">
+            <svg id="copy-icon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+            <svg id="check-icon" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span id="copy-email-label">Copy khannipu.bd@gmail.com</span>
+          </button>
+
+          <a href="mailto:khannipu.bd@gmail.com" class="btn-secondary">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Send Email</span>
+          </a>
+        </div>
+
+        <!-- Direct Channels Row -->
+        <div class="mt-8 grid grid-cols-1 gap-3 border-t border-[var(--border)] pt-6 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="https://wa.me/8801305375955" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center justify-between rounded-lg border border-[var(--border)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface-elevated)]">
+            <span>WhatsApp</span>
+            <svg class="h-4 w-4 text-[var(--text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+
+          <a href="https://www.linkedin.com/in/khannipu" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center justify-between rounded-lg border border-[var(--border)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface-elevated)]">
+            <span>LinkedIn</span>
+            <svg class="h-4 w-4 text-[var(--text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+
+          <a href="https://github.com/khannipu-bd" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center justify-between rounded-lg border border-[var(--border)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface-elevated)]">
+            <span>GitHub</span>
+            <svg class="h-4 w-4 text-[var(--text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+
+          <a href="https://drive.google.com/file/d/1ihOZyKQGaqAlNeytSAP4XE4Jg5ZJCucL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center justify-between rounded-lg border border-[var(--border)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface-elevated)]">
+            <span>Resume PDF</span>
+            <svg class="h-4 w-4 text-[var(--text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       Minimal Footer
+       ====================================================================== -->
+  <footer class="border-t border-[var(--border)]">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-[var(--text-muted)] sm:flex-row sm:px-6 lg:px-8">
+      <p class="font-mono-code">© 2026 Musab Al Hasan Khan Nipu · Dhaka, Bangladesh (UTC+6)</p>
+      <a href="#top" class="inline-flex min-h-[44px] items-center gap-1.5 font-mono-code text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">
+        <span>Back to top</span>
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6"></path>
+        </svg>
+      </a>
     </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="contact-card">
-      <h2 class="section-title" style="margin-bottom: 1.5rem;">Let's Build Something Great Together</h2>
-      <p style="color: #94a3b8; margin-bottom: 2.5rem; font-size: 1.05rem;">
-        Are you looking for a dedicated <strong>Jr. Flutter Developer</strong> who values clean code, responsive UI, and high efficiency? I'm currently open for <strong>Internship & Entry-Level opportunities</strong>. Let's talk!
-      </p>
-
-      <!-- Main Action Buttons -->
-      <div class="contact-buttons">
-        <a href="mailto:khannipu.bd@gmail.com" class="btn">
-          📩 Send an Email
-        </a>
-        <a href="https://linkedin.com/in/khan-nipu" target="_blank" class="btn btn-secondary">
-          💼 Connect on LinkedIn
-        </a>
-      </div>
-
-      <!-- Quick Social & Direct Contact Badges -->
-      <div class="quick-contacts">
-        <a href="https://github.com/khannipu-bd" target="_blank" class="contact-badge">
-          💻 GitHub Profile
-        </a>
-        <a href="https://wa.me/8801305375955" target="_blank" class="contact-badge">
-          💬 WhatsApp
-        </a>
-        <a href="https://drive.google.com/file/d/1vDFgAa6KPCt-ztglefW4CZpQ1xHTgsc_/view?usp=sharing" target="_blank" class="contact-badge resume-badge">
-          📄 Download Resume
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p>&copy; 2026 Musab Al Hasan Khan Nipu. Built for scalable cross-platform applications.</p>
   </footer>
 
+  <!-- ======================================================================
+       Interactive Scripts: Theme Toggle, Dhaka Clock, Filter, Copy & Reveal
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. Dark / Light Theme Toggle */
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var iconSun = document.getElementById('icon-sun');
+      var iconMoon = document.getElementById('icon-moon');
+
+      function syncThemeIcons(theme) {
+        if (!iconSun || !iconMoon) return;
+        if (theme === 'dark') {
+          iconSun.classList.remove('hidden');
+          iconMoon.classList.add('hidden');
+        } else {
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+        }
+      }
+
+      syncThemeIcons(htmlEl.getAttribute('data-theme') || 'dark');
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var current = htmlEl.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+          var next = current === 'dark' ? 'light' : 'dark';
+          htmlEl.setAttribute('data-theme', next);
+          syncThemeIcons(next);
+          try {
+            localStorage.setItem('portfolio-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      /* 2. Live Dhaka Local Time (UTC+6) */
+      var clockDesktop = document.getElementById('dhaka-clock');
+      var clockMobile = document.getElementById('dhaka-clock-mobile');
+
+      function updateDhakaClock() {
+        try {
+          var now = new Date();
+          var formatter = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Dhaka',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          });
+          var formatted = 'DAC · ' + formatter.format(now) + ' UTC+6';
+          if (clockDesktop) clockDesktop.textContent = formatted;
+          if (clockMobile) clockMobile.textContent = formatted;
+        } catch (e) {
+          if (clockDesktop) clockDesktop.textContent = 'DAC · UTC+6';
+        }
+      }
+      updateDhakaClock();
+      setInterval(updateDhakaClock, 30000);
+
+      /* 3. Mobile Navigation Drawer */
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileDrawer = document.getElementById('mobile-drawer');
+      var iconMenu = document.getElementById('icon-menu');
+      var iconClose = document.getElementById('icon-close');
+      var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleDrawer(forceClose) {
+        if (!mobileDrawer || !menuBtn) return;
+        var isOpen = !mobileDrawer.classList.contains('hidden');
+        var shouldOpen = forceClose ? false : !isOpen;
+        mobileDrawer.classList.toggle('hidden', !shouldOpen);
+        menuBtn.setAttribute('aria-expanded', String(shouldOpen));
+        if (iconMenu && iconClose) {
+          iconMenu.classList.toggle('hidden', shouldOpen);
+          iconClose.classList.toggle('hidden', !shouldOpen);
+        }
+      }
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', function () {
+          toggleDrawer(false);
+        });
+      }
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          toggleDrawer(true);
+        });
+      });
+
+      /* 4. Interactive Project Category Filter */
+      var filterButtons = document.querySelectorAll('.filter-pill');
+      var projectItems = document.querySelectorAll('.project-item');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-filter');
+
+          filterButtons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+
+          projectItems.forEach(function (item) {
+            var categories = (item.getAttribute('data-category') || '').split(' ');
+            var match = selected === 'all' || categories.indexOf(selected) !== -1;
+            item.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
+      /* 5. One-Click Copy Email (Iframe-safe with execCommand fallback) */
+      var copyBtn = document.getElementById('copy-email-btn');
+      var copyLabel = document.getElementById('copy-email-label');
+      var copyIcon = document.getElementById('copy-icon');
+      var checkIcon = document.getElementById('check-icon');
+      var emailAddress = 'khannipu.bd@gmail.com';
+      var copyTimeout = null;
+
+      function showCopiedState() {
+        if (copyLabel) copyLabel.textContent = 'Email Copied';
+        if (copyIcon) copyIcon.classList.add('hidden');
+        if (checkIcon) checkIcon.classList.remove('hidden');
+
+        clearTimeout(copyTimeout);
+        copyTimeout = setTimeout(function () {
+          if (copyLabel) copyLabel.textContent = 'Copy ' + emailAddress;
+          if (copyIcon) copyIcon.classList.remove('hidden');
+          if (checkIcon) checkIcon.classList.add('hidden');
+        }, 2500);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var copied = false;
+          try {
+            var tempInput = document.createElement('textarea');
+            tempInput.value = emailAddress;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            copied = document.execCommand('copy');
+            document.body.removeChild(tempInput);
+          } catch (e) {
+            copied = false;
+          }
+
+          if (copied) {
+            showCopiedState();
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(emailAddress).then(showCopiedState).catch(function () {});
+          }
+        });
+      }
+
+      /* 6. Subtle Scroll Reveal (Respects prefers-reduced-motion) */
+      var revealEls = document.querySelectorAll('.reveal');
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
